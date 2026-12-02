@@ -530,6 +530,28 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------------- Auto-hide lens dock ---------------- */
+  const siteHeader = document.querySelector('.site-header');
+  let navIdleTimer = null;
+
+  function revealNav() {
+    if (!siteHeader) return;
+    siteHeader.classList.add('is-visible');
+    clearTimeout(navIdleTimer);
+    navIdleTimer = setTimeout(() => {
+      siteHeader.classList.remove('is-visible');
+    }, 1000);
+  }
+
+  window.addEventListener('scroll', revealNav, { passive: true });
+
+  $$('.icon-nav a').forEach((link) => {
+    link.addEventListener('click', () => {
+      link.blur();
+      revealNav();
+    });
+  });
+
   /* ---------------- Reveal ---------------- */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window) {
