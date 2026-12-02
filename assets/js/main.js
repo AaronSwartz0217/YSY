@@ -568,6 +568,45 @@
     reveals.forEach((el) => el.classList.add('in'));
   }
 
+  /* ---------------- Honors lightbox ---------------- */
+  const honorLightbox = document.getElementById('honorLightbox');
+  if (honorLightbox) {
+    const honorImg = honorLightbox.querySelector('img');
+    const honorTitle = honorLightbox.querySelector('.honor-view-cap strong');
+    const honorMeta = honorLightbox.querySelector('.honor-view-cap span');
+    const honorClose = honorLightbox.querySelector('.honor-close');
+    let honorTrigger = null;
+
+    function closeHonor() {
+      honorLightbox.classList.remove('is-open');
+      honorLightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      if (honorTrigger) honorTrigger.focus();
+    }
+
+    $$('.honor-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        honorTrigger = item;
+        honorImg.src = item.dataset.full;
+        honorImg.alt = item.dataset.title;
+        honorTitle.textContent = item.dataset.title;
+        honorMeta.textContent = item.dataset.meta || '';
+        honorLightbox.classList.add('is-open');
+        honorLightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+        honorClose.focus();
+      });
+    });
+
+    honorClose.addEventListener('click', closeHonor);
+    honorLightbox.addEventListener('click', (e) => {
+      if (e.target === honorLightbox) closeHonor();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && honorLightbox.classList.contains('is-open')) closeHonor();
+    });
+  }
+
   /* ---------------- Resize ---------------- */
   let resizeTimer = null;
   window.addEventListener('resize', () => {

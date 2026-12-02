@@ -2530,3 +2530,191 @@ body::before {
 @media (max-width: 420px) {
   .hero-gallery { height: 360px; }
 }
+
+/* ============================================================
+   HONORS WALL
+   ============================================================ */
+.honors { padding: 8px 0 100px; }
+
+.honor-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  margin-bottom: 30px;
+}
+
+.honor-head h2 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.honor-head span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.honor-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.honor-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 18px;
+}
+
+.honor-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.honor-frame {
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px rgba(60, 48, 80, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.honor-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.honor-item:hover .honor-frame {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(60, 48, 80, 0.12);
+}
+
+.honor-cap { display: block; margin-top: 9px; }
+
+.honor-cap strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.honor-cap em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.edu-grid { grid-template-columns: 1fr; }
+
+/* Lightbox */
+.honor-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(24, 19, 32, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.honor-lightbox.is-open { opacity: 1; visibility: visible; }
+
+.honor-view {
+  max-width: min(1100px, 92vw);
+  text-align: center;
+}
+
+.honor-view img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto;
+  padding: 10px;
+  background: #ffffff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.honor-view-cap { margin-top: 14px; color: #ffffff; }
+
+.honor-view-cap strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.honor-view-cap span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.honor-close {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.honor-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+@media (max-width: 1080px) {
+  .honor-wall { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .honors { padding-bottom: 76px; }
+  .honor-head { gap: 10px; margin-bottom: 22px; }
+  .honor-head h2 { font-size: 26px; }
+  .honor-head span { display: none; }
+  .honor-wall { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  .honor-frame { padding: 6px; }
+  .honor-cap strong { font-size: 11.5px; }
+  .honor-cap em { font-size: 9px; }
+  .honor-lightbox { padding: 18px; }
+  .honor-close { top: 14px; right: 14px; width: 38px; height: 38px; }
+  .honor-view img { padding: 6px; max-height: 72vh; }
+}
