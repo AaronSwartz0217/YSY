@@ -1,0 +1,10 @@
+# 原始照片与简历源文件（网页使用 assets/photos 中的压缩版本）
+/*.JPG
+/*.jpg
+/简历.docx
+
+# 本地预览与工具缓存
+.screenshots/
+.trae-html-share-packages/
+Thumbs.db
+.DS_Store
