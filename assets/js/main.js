@@ -571,6 +571,15 @@
   /* ---------------- Honors lightbox ---------------- */
   const honorLightbox = document.getElementById('honorLightbox');
   if (honorLightbox) {
+    $$('.honor-track').forEach((track) => {
+      const set = track.querySelector('.honor-set');
+      if (!set) return;
+      const clone = set.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('button').forEach((btn) => { btn.tabIndex = -1; });
+      track.appendChild(clone);
+    });
+
     const honorImg = honorLightbox.querySelector('img');
     const honorTitle = honorLightbox.querySelector('.honor-view-cap strong');
     const honorMeta = honorLightbox.querySelector('.honor-view-cap span');

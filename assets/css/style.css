@@ -2570,15 +2570,38 @@ body::before {
   background: var(--line);
 }
 
-.honor-wall {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px 18px;
+.honor-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -6px;
+  padding: 2px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.honor-track {
+  display: flex;
+  width: max-content;
+  animation: honor-drift 58s linear infinite;
+}
+
+.honor-track--reverse {
+  margin-top: 26px;
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+
+.honor-set {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  padding-right: 26px;
 }
 
 .honor-item {
+  flex: 0 0 auto;
   display: block;
-  width: 100%;
+  width: 268px;
   padding: 0;
   border: 0;
   background: none;
@@ -2588,30 +2611,39 @@ body::before {
   cursor: zoom-in;
 }
 
-.honor-frame {
+.honor-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 178px;
+}
+
+.honor-media img {
   display: block;
-  aspect-ratio: 4 / 3;
-  padding: 8px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 26px rgba(60, 48, 80, 0.06);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: saturate(0.97);
+  transition: transform 0.45s ease, filter 0.45s ease;
 }
 
-.honor-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #ffffff;
+.honor-item:hover .honor-media img {
+  transform: scale(1.02);
+  filter: saturate(1);
 }
 
-.honor-item:hover .honor-frame {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(60, 48, 80, 0.12);
+.honor-marquee:hover .honor-track,
+.honor-marquee:focus-within .honor-track {
+  animation-play-state: paused;
 }
 
-.honor-cap { display: block; margin-top: 9px; }
+@keyframes honor-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.honor-cap { display: block; margin-top: 8px; }
 
 .honor-cap strong {
   display: block;
@@ -2702,7 +2734,8 @@ body::before {
 .honor-close:hover { background: rgba(255, 255, 255, 0.1); }
 
 @media (max-width: 1080px) {
-  .honor-wall { grid-template-columns: repeat(3, 1fr); }
+  .honor-item { width: 240px; }
+  .honor-media { height: 158px; }
 }
 
 @media (max-width: 760px) {
@@ -2710,11 +2743,22 @@ body::before {
   .honor-head { gap: 10px; margin-bottom: 22px; }
   .honor-head h2 { font-size: 26px; }
   .honor-head span { display: none; }
-  .honor-wall { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
-  .honor-frame { padding: 6px; }
+  .honor-item { width: 205px; }
+  .honor-media { height: 136px; }
+  .honor-set { gap: 18px; padding-right: 18px; }
+  .honor-track--reverse { margin-top: 20px; }
   .honor-cap strong { font-size: 11.5px; }
   .honor-cap em { font-size: 9px; }
   .honor-lightbox { padding: 18px; }
   .honor-close { top: 14px; right: 14px; width: 38px; height: 38px; }
   .honor-view img { padding: 6px; max-height: 72vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honor-track { animation: none; }
+  .honor-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
